@@ -9,6 +9,10 @@ A ball bouncing on a paddle that a robot arm moves up and down. As the paddle sh
 - `extra/report_figs.wl`: phase portraits and time series. `wolframscript -file extra/report_figs.wl figures`
 - `report/`: LaTeX source of the report.
 
+Open `model.nb` and go to Section 11 to drag γ and switch between the three arms.
+
+![Sine paddle against the 0.9 g arm at gamma = 5](figures/juggling_gamma5.gif)
+
 ![Bifurcation diagram and Lyapunov exponent](figures/bifurcation_lyapunov.png)
 
 ![Phase portraits](figures/phase_portraits.png)
