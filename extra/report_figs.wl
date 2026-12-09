@@ -13,7 +13,7 @@ exactStepK = Compile[{{phik, _Real}, {U, _Real}, {G, _Real}, {ee, _Real}, {c, _R
    w = uu - G Cos[ph];
    If[w < 10.^-7 && G <= 1., Return[{ph + 2. Pi, G Cos[ph], 2.}]];
    If[w < 10.^-7 && -G Sin[ph] > -1., ph = ph + Mod[ArcSin[1./G] - ph, 2. Pi]; uu = G Cos[ph]; w = 0.; stuck = 1.];
-   ap = -G Sin[ph]; h = If[w > 0., Min[0.02, 0.2 w/Max[1. + ap, 0.1]], 0.02]; d = h;
+   ap = -G Sin[ph]; h = If[w > 0. && 1. + ap > 0., Min[0.02, 0.2 w/Max[1. + ap, 0.1]], 0.02]; d = h;
    While[! found && it < 200000, gnew = G Sin[ph] + uu d - d^2/2. - G Sin[ph + d]; If[gnew < 0., found = True, d = d + h; it++]];
    lo = d - h; hi = d;
    Do[mid = (lo + hi)/2.; gm = G Sin[ph] + uu mid - mid^2/2. - G Sin[ph + mid]; If[gm > 0., lo = mid, hi = mid], {60}];
@@ -46,15 +46,7 @@ series[gam_, nb_] := Module[{G = gam/(2 (1 + e)), x, r, segs = {}, t0},
     AppendTo[segs, Table[{(p - t0)/(2 Pi), G Sin[p0] + U (p - p0) - (p - p0)^2/2}, {p, p0, p1, (p1 - p0)/60.}]]];
    x = r[[1 ;; 2]], nb];
   {segs, G, (x[[1]] - t0)/(2 Pi)}];
-tsPanel[gam_, lab_] := Module[{segs, G, tEnd},
-  {segs, G, tEnd} = series[gam, 12];
-  Show[
-   Plot[G Sin[2 Pi t + 0], {t, 0, 10}, PlotStyle -> Directive[grey, Thickness[0.003]]],
-   ListLinePlot[segs, PlotStyle -> Directive[ink, Thickness[0.003]]],
-   PlotRange -> {{0, 10}, {-2, 12}}, Frame -> True, FrameLabel -> {If[lab, "plate cycles", None], "height"},
-   PlotLabel -> Style[Row[{"\[Gamma] = ", NumberForm[gam, {3, 2}]}], ink, 15], AspectRatio -> 0.22, ImageSize -> 950,
-   Evaluate[sty]]];
-(* plate drawn with phase origin at the first plotted impact *)
+(* paddle drawn with phase origin at the first plotted impact *)
 tsPanel2[gam_, lab_] := Module[{segs, G, tEnd, G2, ph0, x},
   G2 = gam/(2 (1 + e));
   x = {ArcCos[2 Pi (1 - e)/gam], Pi};
@@ -64,7 +56,7 @@ tsPanel2[gam_, lab_] := Module[{segs, G, tEnd, G2, ph0, x},
   Show[
    Plot[G Sin[2 Pi t + ph0], {t, 0, 10}, PlotStyle -> Directive[acc, Thickness[0.003]]],
    ListLinePlot[segs, PlotStyle -> Directive[ink, Thickness[0.003]]],
-   PlotRange -> {{0, 10}, {-2.5, 12}}, Frame -> True, FrameTicks -> {{Automatic, None}, {If[lab, Automatic, Table[{k, ""}, {k, 0, 10, 2}]], None}}, FrameLabel -> {If[lab, "time (plate cycles)", None], "height"},
+   PlotRange -> {{0, 10}, {-2.5, 12}}, PlotRangeClipping -> True, PlotRangePadding -> {{0, 0}, Automatic}, Frame -> True, FrameTicks -> {{Automatic, None}, {If[lab, Automatic, Table[{k, ""}, {k, 0, 10, 2}]], None}}, FrameLabel -> {If[lab, "time (paddle cycles)", None], "height"},
    PlotLabel -> Style[Row[{"\[Gamma] = ", NumberForm[gam, {3, 2}]}], ink, 15], AspectRatio -> 0.2, ImageSize -> 950,
    ImagePadding -> {{60, 10}, {If[lab, 45, 10], 25}}, Evaluate[sty]]];
 figTS = Column[{tsPanel2[3.5, False], tsPanel2[3.95, False], tsPanel2[5., True]}, Spacings -> 0.5];
