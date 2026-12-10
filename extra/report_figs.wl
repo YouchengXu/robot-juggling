@@ -1,4 +1,4 @@
-(* Extra report figures: phase portrait of the impact map and time series of ball and plate.
+(* Extra report figures: phase portrait of the impact map and time series of ball and paddle.
    Usage: wolframscript -file report_figs.wl <figure folder> *)
 out = $ScriptCommandLine[[2]];
 e = 0.8; n = 1;
@@ -36,7 +36,7 @@ panelC = Show[ListPlot[chaosPts, PlotStyle -> Directive[acc, PointSize[0.004]]],
 figPhase = GraphicsRow[Append[panel /@ {3.5, 3.9}, panelC], Spacings -> 10, ImageSize -> 1000];
 Export[FileNameJoin[{out, "phase_portraits.png"}], figPhase, ImageResolution -> 150];
 
-(* Figure B: time series of ball and plate, exact model *)
+(* Figure B: time series of ball and paddle, exact model *)
 series[gam_, nb_] := Module[{G = gam/(2 (1 + e)), x, r, segs = {}, t0},
   x = {ArcCos[2 Pi (1 - e)/gam], Pi};
   Do[x = exactStepK[x[[1]], x[[2]], G, e, 0.][[1 ;; 2]], 400];

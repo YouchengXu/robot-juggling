@@ -4,7 +4,7 @@ DESE71019 Modelling and Simulation coursework, Imperial College London, 2026.
 
 A ball bouncing on a paddle that a robot arm moves up and down. As the paddle shakes harder, the steady bounce splits into period 2 and then turns chaotic. A real arm, with finite bandwidth and an acceleration limit, changes where the bounce breaks. Feedback with sensing delay and small kicks at impact pull the chaotic bounce back to period 1.
 
-- `model.nb`: Wolfram notebook (Mathematica 15), about 15 minutes to evaluate. Its sections follow the report.
+- `model.nb`: Wolfram notebook (Mathematica 15), about 15 minutes to evaluate. Sections 1 to 5 and 7 follow the report; Section 6 previews delayed feedback, and Sections 8 to 10 cover chaos control, the Markov chain and the servo arm.
 - `figures/`: figures exported by the notebook.
 - `extra/report_figs.wl`: phase portraits and time series. `wolframscript -file extra/report_figs.wl figures`
 - `report/`: LaTeX source of the report.
