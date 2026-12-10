@@ -226,7 +226,7 @@ s''=\operatorname{clip}\!\big(\Omega^2(\Gamma\sin\phi-s)-2\zeta\Omega\,s',\;\pm\
 \end{equation}
 For each commanded $\gamma$ the steady motion is found once with a hand-written fourth-order Runge--Kutta scheme, $O(N_{step})$ with $N_{step}=30\times2000$ steps, and one cycle is stored and reused for every impact. On the smooth linear servo, the amplitude matches the analytic gain to $1.5\times10^{-7}$, and halving the step from 250 to 500 and 1000 cuts the position error by a factor of 16.2, consistent with fourth-order convergence. The solutions at 2000 and 4000 steps per cycle differ by $2.6\times10^{-10}$. With the $0.9\,g$ clip active at $\gamma=5$, the kinks where the clip switches on and off raise the step-halving difference to $1.6\times10^{-5}$. This is the same size as the error of the impact solver, which interpolates the stored cycle with cubic Hermite splines and differs from the analytic sine by at most $8.8\times10^{-6}$ per impact over 3000 chaotic impacts.
 
-The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. For the SO-101 I take $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of $1.2\,g$ and $0.9\,g$. These values were not measured. They are my own assumptions, based on my earlier use of the arm.
+The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. Based on my earlier use of the SO-101, I assume $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of $1.2\,g$ and $0.9\,g$. These values were not measured.
 
 \subsection*{A stability rule for any paddle motion}
 
