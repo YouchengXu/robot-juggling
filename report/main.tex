@@ -28,7 +28,7 @@
 
 \section{Context and scope}
 
-Juggling is a standard test of dynamic manipulation. The robot cannot grasp the ball, so it can only change the ball's motion at brief impacts, and it has to plan the next impact while the ball is in the air \cite{buhler1994,schaal1993}. A paddle bouncing a ball vertically is the smallest version of this problem. A ball on a vibrating table is also a classic nonlinear system that shows period doubling and chaos \cite{holmes1982,tufillaro1992}.
+Juggling is a standard test of dynamic manipulation. The robot cannot grasp the ball, so it can only change the ball's motion at brief impacts, and it has to plan the next impact while the ball is in the air \cite{buhler1994,schaal1993}. A paddle bouncing a ball vertically is the smallest version of this problem, and the one I want to try on my own SO-101, a low-cost servo-driven arm. A ball on a vibrating table is also a classic nonlinear system that shows period doubling and chaos \cite{holmes1982,tufillaro1992}.
 
 This report asks two questions.
 
@@ -226,7 +226,7 @@ s''=\operatorname{clip}\!\big(\Omega^2(\Gamma\sin\phi-s)-2\zeta\Omega\,s',\;\pm\
 \end{equation}
 For each commanded $\gamma$ the steady motion is found once with a hand-written fourth-order Runge--Kutta scheme, $O(N_{step})$ with $N_{step}=30\times2000$ steps, and one cycle is stored and reused for every impact. On the smooth linear servo, the amplitude matches the analytic gain to $1.5\times10^{-7}$, and halving the step from 250 to 500 and 1000 cuts the position error by a factor of 16.2, consistent with fourth-order convergence. The solutions at 2000 and 4000 steps per cycle differ by $2.6\times10^{-10}$. With the $0.9\,g$ clip active at $\gamma=5$, the kinks where the clip switches on and off raise the step-halving difference to $1.6\times10^{-5}$. This is the same size as the error of the impact solver, which interpolates the stored cycle with cubic Hermite splines and differs from the analytic sine by at most $8.8\times10^{-6}$ per impact over 3000 chaotic impacts.
 
-The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. I take $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of $1.2\,g$ and $0.9\,g$.
+The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. For the SO-101 I take $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of $1.2\,g$ and $0.9\,g$. These values were not measured. They are my own assumptions, based on my earlier use of the arm.
 
 \subsection*{A stability rule for any paddle motion}
 
@@ -337,7 +337,7 @@ Table~\ref{tab:summary} is a design map for a juggling paddle. At 30 Hz the stea
 
 Real impacts are not instantaneous, $e$ depends on impact speed, and the paddle tilt and horizontal drift are ignored, although they are what makes real juggling hard \cite{schaal1993}. Feedback acts on a linearised model, the arm is reduced to one vertical servo, and the servo follows a fixed periodic waveform instead of replanning its trajectory after a kick. The model applies the speed correction at impact and does not simulate the actuator transient needed to produce it. The noise level in the Markov chain is chosen, not measured.
 
-Two predictions could be checked on a real arm. First, raising the amplitude of a blind paddle should split the bounce close to $\gamma=3.86$, and from rest the high bounce should only appear after overshooting (Figure~\ref{fig:hyst}). Second, an artificial delay added to a working loop should make a gain of 0.44 fail at two bounces of delay but not at one. I plan to test both, with the two-mode start, in an ICRA workshop paper, using a one-degree-of-freedom direct-drive paddle and a 120 fps camera adding 0 to 2 bounces of delay (0 to 8 frames at 30 Hz).
+Two predictions could be checked on a real arm. First, raising the amplitude of a blind paddle should split the bounce close to $\gamma=3.86$, and from rest the high bounce should only appear after overshooting (Figure~\ref{fig:hyst}). Second, an artificial delay added to a working loop should make a gain of 0.44 fail at two bounces of delay but not at one. I plan to test both, with the two-mode start, in an ICRA workshop paper, using a paddle on the SO-101 at 2 Hz and a 120 fps camera adding 0 to 2 bounces of delay (0 to 120 frames). The first step is to measure the servo response, to replace the assumed $\Omega$, $\zeta$ and acceleration limits.
 
 \section*{Code}
 
