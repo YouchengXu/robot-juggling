@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[hidelinks]{hyperref}
@@ -334,7 +335,7 @@ Each numerical method was compared either with an analytic result or with a refi
 
 \begin{table}[!htbp]
 \centering\small
-\begin{tabular}{@{}p{3.0cm}p{6.6cm}p{5.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
 \toprule
 Method & Check & Result \\
 \midrule
@@ -355,7 +356,7 @@ Markov chain & Mean bounces before a drop against 2000 Monte Carlo runs & 595, 6
 
 \begin{table}[!htbp]
 \centering\small
-\begin{tabular}{@{}p{2.2cm}p{5.5cm}p{7.7cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{7.7cm}@{}}
 \toprule
 $\gamma$ ($e=0.8$) & Blind paddle & With arm limit or feedback \\
 \midrule
@@ -371,9 +372,9 @@ above 4.52 & irregular, with chaos, periodic windows and sticking ($0.85$ s hori
 
 Table~\ref{tab:summary} summarises these regimes as a design map for a juggling paddle. For a blind paddle (Question 1), the steady period-1 bounce is stable for $1.26<\gamma<3.86$, corresponding to an amplitude of only 0.1 to 0.3 mm at 30 Hz. Above this range, the bounce undergoes period doubling, as is known for a ball on a vibrating table \cite{holmes1982,tufillaro1992}. From $\gamma\approx4.52$ it becomes chaotic, and at $\gamma=5$ a $10^{-9}$ phase error grows to a separation of 0.3 in about 0.85 s. Stability is governed mainly by the paddle acceleration at impact, consistent with the open-loop juggling of Schaal and Atkeson \cite{schaal1993}, which remained stable only when the paddle was decelerating at impact. If the arm acceleration is limited to just below $g$, every impact stays inside the stable band, and an established bounce persisted up to $\gamma=8$ in the scan. An acceleration limit, usually regarded as a weakness of low-cost hardware, therefore acts here as a stabiliser.
 
-The same constraint explains why starting the bounce is difficult. A resting ball can only leave the paddle once $\Gamma>1$, that is $\gamma>3.6$, which is already close to the period-doubling boundary at 3.86. From rest, the high bounce appeared only above $\gamma\approx4.5$ (Figure~\ref{fig:hyst}), beyond that boundary, and under the $0.9\,g$ limit a resting ball cannot lift off at all. A single fixed drive therefore cannot reliably both start and sustain the bounce. A speed-triggered two-mode start resolves this in 96 of 100 runs.
+The same constraint explains why starting the bounce is difficult. A resting ball can only leave the paddle once $\Gamma>1$, that is $\gamma>3.6$, which is already close to the period-doubling boundary at 3.86. From rest, the high bounce appeared only above $\gamma\approx4.5$ (Figure~\ref{fig:hyst}), beyond that boundary, and the $0.9\,g$ limit prevents a resting ball from lifting off at all. A single fixed drive therefore cannot reliably both start and sustain the bounce. A speed-triggered two-mode start resolves this in 96 of 100 runs.
 
-For a robot that observes the ball with a delay (Question 2), feedback is limited by the delay. The largest stable gain falls from 1 to 0.556 with one bounce of delay and to about 0.38 with two. Under noise the best gain is lower still, 0.18 at $d=1$, so the stability boundary alone is a poor guide to tuning. At $d=2$ the best plain speed loop sustains the bounce for 44 impacts on average, compared with 35 without feedback. Small kicks capture 80\% of chaotic starts without delay, but with delay they require a predictor, and even then only 41\% are captured at $d=2$. Each bounce of delay multiplies the model error by roughly the unstable eigenvalue. An acceleration limit reduces this eigenvalue, so the two interventions are complementary. On the $1.2\,g$ arm the eigenvalue decreases in magnitude from $-2.45$ to $-1.91$, and capture at $d=3$ rises from none to 40\%. Making the open-loop motion less unstable can therefore ease the task of a delayed controller.
+For a robot that observes the ball with a delay (Question 2), feedback is limited by the delay. The largest stable gain falls from 1 to 0.556 with one bounce of delay and to about 0.38 with two. Under noise the best gain is lower still, 0.18 at $d=1$, so the stability boundary alone is a poor guide to tuning. At $d=2$ the best plain speed loop sustains the bounce for 44 impacts on average, compared with 35 without feedback. Small kicks capture 80\% of chaotic starts without delay, but with delay they require a predictor, and even then only 41\% are captured at $d=2$. Because delay compounds the model error by roughly the unstable eigenvalue per bounce, an acceleration limit that reduces this eigenvalue complements feedback. On the $1.2\,g$ arm the eigenvalue decreases in magnitude from $-2.45$ to $-1.91$, and capture at $d=3$ rises from none to 40\%. Making the open-loop motion less unstable can therefore ease the task of a delayed controller.
 
 Several simplifications limit how far these results carry over to a real arm. The impact is treated as instantaneous with a constant $e$, although in practice $e$ depends on impact speed. Paddle tilt and horizontal drift are neglected, even though they are what make real juggling difficult \cite{schaal1993}. On the control side, the feedback is designed on a linearised model, and the arm is reduced to a single vertical servo that follows a fixed periodic waveform and does not replan after a kick. The speed correction is applied directly at impact, without simulating the actuator transient that would produce it. These simplifications do not affect all results equally. The kick cap and the noise level in the Markov chain were chosen rather than measured, so the capture rates and drop times should be read as trends. The thresholds are more reliable, since the high-bounce map and the exact model agree on them to within about 1\%.
 
