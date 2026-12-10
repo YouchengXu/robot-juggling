@@ -136,7 +136,7 @@ Above $\gamma_{pd}$ the steady bounce is unstable and the ball settles into a hi
 
 \subsection*{Where the shortcut fails}
 
-Sweeping $\gamma$ upwards, the map first gives a negative launch speed at $\gamma=4.375$, which would mean a negative flight time. This is not physical, so the minimal model is only trusted below that.
+Sweeping $\gamma$ upwards, the map first gives a negative launch speed at $\gamma=4.375$, which would mean a negative flight time, so the minimal model is only trusted below that.
 
 \section{Exact impact model}
 
@@ -168,7 +168,7 @@ Figure~\ref{fig:bif} sweeps $\gamma$ from 1.3 to 8, carrying the state over betw
 \label{fig:bif}
 \end{figure}
 
-On the scan grid the exact model is first seen to split at $\gamma=3.86$, close to the map's 3.81. Further doublings follow quickly and the diagram fills in. To tell chaos from long periodic orbits, the largest Lyapunov exponent $\lambda_1$ is computed by following a small deviation with a central-difference Jacobian and averaging its log growth per step \cite{benettin1980}. Against the analytic period-1 Jacobian of Section~\ref{sec:arm} at $\gamma=3.5$, the error over steps $h=10^{-11}$ to $10^{-3}$ forms the V-curve of the course's numerical-error notebook, with truncation at large $h$ and round-off at small $h$. It is smallest, $1.1\times10^{-10}$, near $h=10^{-5}$, as $\varepsilon_{\text{mach}}^{1/3}$ scaling predicts, and $2.1\times10^{-9}$ at the $h=10^{-7}$ used here. The first sampled growth rate above 0.02 per impact occurs at $\gamma=4.52$. Over most of the period-1 range the two multipliers are a complex pair, and Section~\ref{sec:arm} shows that their product is $e^2$, so both have modulus $e$ and $\lambda_1=\ln e\approx-0.22$. Near a doubling one real multiplier approaches $-1$ and $\lambda_1$ approaches zero. A narrow periodic window appears near $\gamma=5.6$. Sticking first appears at 4.59. It maps a region of phase space to one point, which is the likely reason some samples give no finite estimate (red), although this was not checked point by point. The right panel of Figure~\ref{fig:phase} shows the folded chaotic attractor at $\gamma=5$. A flow needs three dimensions for chaos, as in Lorenz. This two-variable map can still be chaotic because it samples a three-dimensional flow (height, speed, paddle phase).
+On the scan grid the exact model is first seen to split at $\gamma=3.86$, close to the map's 3.81. Further doublings follow quickly and the diagram fills in. To tell chaos from long periodic orbits, the largest Lyapunov exponent $\lambda_1$ is computed by following a small deviation with a central-difference Jacobian and averaging its log growth per step \cite{benettin1980}. Against the analytic period-1 Jacobian of Section~\ref{sec:arm} at $\gamma=3.5$, the error over steps $h=10^{-11}$ to $10^{-3}$ forms the V-curve of the course's numerical-error notebook, with truncation at large $h$ and round-off at small $h$. It is smallest, $1.1\times10^{-10}$, near $h=10^{-5}$, as $\varepsilon_{\text{mach}}^{1/3}$ scaling predicts, and $2.1\times10^{-9}$ at the $h=10^{-7}$ used here. The first sampled growth rate above 0.02 per impact occurs at $\gamma=4.52$. Over most of the period-1 range the two multipliers are a complex pair, and Section~\ref{sec:arm} shows that their product is $e^2$, so both have modulus $e$ and $\lambda_1=\ln e\approx-0.22$. Near a doubling one real multiplier approaches $-1$ and $\lambda_1$ approaches zero. A narrow periodic window appears near $\gamma=5.6$. Sticking first appears at 4.59. It maps a region of phase space to one point, which is the likely reason some samples give no finite estimate (red). The right panel of Figure~\ref{fig:phase} shows the folded chaotic attractor at $\gamma=5$. A flow needs three dimensions for chaos, as in Lorenz. This two-variable map can still be chaotic because it samples a three-dimensional flow (height, speed, paddle phase).
 
 \section{Sensitivity to initial conditions and parameters}
 \label{sec:sens}
@@ -238,7 +238,7 @@ The period-1 bounce needs $P(\phi^*)=\pi(1-e)/(1+e)$. The Jacobian has determina
 \begin{equation}
 -1<a^*<0 .
 \end{equation}
-The steady bounce is stable exactly when the paddle is slowing down at impact, but by less than $g$. This is the self-correction of Section~\ref{sec:map}, and its overshoot, for any waveform. For the sine it gives back $\gamma_{pd}$. The rule comes from the high-bounce map. In the exact model the Jacobian at the period-1 point has determinant $e^2$ instead of $e$, and period doubling sets in at $a^*=-2(1+e^2)/(1+e)^2=-1.012$ for $e=0.8$. In the exact model, just before the first split, the paddle acceleration at impact is $-1.012\,g$ for the sine and $-1.006\,g$ for the servo, so the simple rule is off by about 1\%.
+The steady bounce is stable exactly when the paddle is slowing down at impact, but by less than $g$. This is the self-correction of Section~\ref{sec:map}, and its overshoot, for any waveform. For the sine it gives back $\gamma_{pd}$. The rule comes from the high-bounce map. In the exact model the Jacobian at the period-1 point has determinant $e^2$ instead of $e$, and period doubling sets in at $a^*=-2(1+e^2)/(1+e)^2=-1.012$ for $e=0.8$. Just before the first split, the paddle acceleration at impact is $-1.012\,g$ for the sine and $-1.006\,g$ for the servo, so the simple rule is off by about 1\%.
 
 \subsection*{Acceleration limits}
 
@@ -275,7 +275,7 @@ so $K=e/(1+e)=0.44$ removes any error in one hit. A camera-based controller rece
 \begin{equation}
 \delta_{k+1}=e\,\delta_k-(1+e)K\,\delta_{k-d}, \qquad z^{d+1}-e\,z^d+(1+e)K=0,
 \end{equation}
-and the loop is stable only if every root lies inside the unit circle (Figure~\ref{fig:delay}). The upper stability boundary is 1 for zero delay, $1/(1+e)=0.556$ for one bounce of delay and approximately 0.38 for two, and stability requires a gain strictly below it. On $|z|=1$, $|z^{d+1}-ez^d|=|z-e|\ge 1-e$, so by Rouch\'e's theorem any gain $0<K<(1-e)/(1+e)=0.111$ is stable for every delay $d$, a sufficient condition and a lower bound for the bars of Figure~\ref{fig:delay}. At 30 Hz one period-1 bounce lasts 33 ms, so about 67 ms of latency is $d=2$, and the gain that is best without delay is already unstable.
+and the loop is stable only if every root lies inside the unit circle (Figure~\ref{fig:delay}). The upper stability boundary is 1 for zero delay, $1/(1+e)=0.556$ for one bounce of delay and approximately 0.38 for two. On $|z|=1$, $|z^{d+1}-ez^d|=|z-e|\ge 1-e$, so by Rouch\'e's theorem any gain $0<K<(1-e)/(1+e)=0.111$ is stable for every delay $d$, a lower bound for the bars of Figure~\ref{fig:delay}. At 30 Hz one period-1 bounce lasts 33 ms, so about 67 ms of latency is $d=2$, and the gain that is best without delay is already unstable.
 
 \begin{figure}[!htbp]
 \centering
@@ -304,7 +304,7 @@ The same design, recomputed for the linearised $1.2\,g$ servo arm of Section~\re
 \section{Extension: noise and dropping the ball}
 \label{sec:markov}
 
-This section goes beyond the course. Stability says whether an error dies out, not how long the robot lasts when motor errors keep arriving. The error is now the scaled $\delta_k=v_k-2\pi$, and a random error $\xi_k\sim N(0,1)$, about 16\% of the target $2\pi$, is added to the linear delayed loop at each hit. I take $|\delta|>\pi$ as a lost ball, an absorbing state. Binning the last $d+1$ errors gives a finite Markov chain with transient block $Q$, and first-step analysis gives the mean number of bounces before a drop, $(I-Q)\,m=\mathbf 1$ \cite{bertsekas2008}. With $n_b$ bins the chain has $n_b^{\,d+1}$ transient states, so the bins are coarsened from 101 to 41 to 21 for $d=0,1,2$ (101, 1681 and 9261 states) and the system is solved as a sparse linear system.
+Stability says whether an error dies out, not how long the robot lasts when motor errors keep arriving. The error is now the scaled $\delta_k=v_k-2\pi$, and a random error $\xi_k\sim N(0,1)$, about 16\% of the target $2\pi$, is added to the linear delayed loop at each hit. I take $|\delta|>\pi$ as a lost ball, an absorbing state. Binning the last $d+1$ errors gives a finite Markov chain with transient block $Q$, and first-step analysis gives the mean number of bounces before a drop, $(I-Q)\,m=\mathbf 1$ \cite{bertsekas2008}. With $n_b$ bins the chain has $n_b^{\,d+1}$ transient states, so the bins are coarsened from 101 to 41 to 21 for $d=0,1,2$ (101, 1681 and 9261 states) and the system is solved as a sparse linear system.
 
 \begin{figure}[!htbp]
 \centering
@@ -333,7 +333,7 @@ above 4.52 & irregular, with chaos, periodic windows and sticking ($0.85$ s hori
 \label{tab:summary}
 \end{table}
 
-Table~\ref{tab:summary} is a design map for a juggling paddle. At 30 Hz the steady range $1.26<\gamma<3.86$ means amplitudes of only 0.1 to 0.3 mm, and in the ramp test from rest the high bounce was reached only by overshooting and then reducing the drive. What decides stability is the paddle acceleration at impact. A limit just below $g$ keeps it above $-g$, and in the scan this held an established bounce up to $\gamma=8$.
+Table~\ref{tab:summary} is a design map for a juggling paddle. At 30 Hz the steady range $1.26<\gamma<3.86$ means amplitudes of only 0.1 to 0.3 mm. What decides stability is the paddle acceleration at impact. A limit just below $g$ keeps it above $-g$, and in the scan this held an established bounce up to $\gamma=8$.
 
 Real impacts are not instantaneous, $e$ depends on impact speed, and the paddle tilt and horizontal drift are ignored, although they are what makes real juggling hard \cite{schaal1993}. Feedback acts on a linearised model, the arm is reduced to one vertical servo, and the servo follows a fixed periodic waveform instead of replanning its trajectory after a kick. The model applies the speed correction at impact and does not simulate the actuator transient needed to produce it. The noise level in the Markov chain is chosen, not measured.
 
