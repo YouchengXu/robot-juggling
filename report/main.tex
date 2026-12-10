@@ -130,7 +130,7 @@ Above $\gamma_{pd}$ the steady bounce is unstable and the ball settles into a hi
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{phase_portraits.png}
-\caption{Phase portraits at each impact. Left and centre, minimal map. Grey: 40 impacts from a start 0.4 off the fixed point. Red: a separate start 0.01 off, after 3000 impacts. Open circle: the unstable period-1 point. Right: one long orbit of the exact model.}
+\caption{Phase portraits at each impact. Left and centre, minimal map. Grey: 40 impacts from a start 0.4 off the fixed point. Red: a separate start 0.01 off, after 3000 impacts. Open circle: the unstable period-1 point. Right: one long orbit of the exact model. Code: \texttt{extra/report\_figs.wl}.}
 \label{fig:phase}
 \end{figure}
 
@@ -153,7 +153,7 @@ For a very high bounce the exact step reproduces the map, and for period 1 both 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{time_series.png}
-\caption{Ball (black) and paddle (red) height in units of $g/\omega^2$, exact model.}
+\caption{Ball (black) and paddle (red) height in units of $g/\omega^2$, exact model. Code: \texttt{extra/report\_figs.wl}.}
 \label{fig:ts}
 \end{figure}
 
@@ -164,7 +164,7 @@ Figure~\ref{fig:bif} sweeps $\gamma$ from 1.3 to 8, carrying the state over betw
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{bifurcation_lyapunov.png}
-\caption{Top: launch speeds after transients. Grey: minimal map, only where it stays physical. Black: exact model. Bottom: tangent growth rate $\lambda_1$ of the exact model. Red: no finite estimate.}
+\caption{Top: launch speeds after transients. Grey: minimal map, only where it stays physical. Black: exact model. Bottom: tangent growth rate $\lambda_1$ of the exact model. Red: no finite estimate. Code: notebook \S5.}
 \label{fig:bif}
 \end{figure}
 
@@ -182,7 +182,7 @@ The blue region has a simple cause. A flight lasting $n$ paddle cycles, $v^*=2\p
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.80\textwidth]{basins.png}
-\caption{Fate of 8000 starting states at $\gamma=4.2$. ``Ends on the paddle'': sticking, or a mean flight below half a cycle.}
+\caption{Fate of 8000 starting states at $\gamma=4.2$. ``Ends on the paddle'': sticking, or a mean flight below half a cycle. Code: notebook \S7.}
 \label{fig:basins}
 \end{figure}
 
@@ -193,7 +193,7 @@ At $\gamma=5$, 101 points are taken along the attractor and each gets a partner 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.68\textwidth]{ensemble_divergence.png}
-\caption{Mean log distance between 101 pairs of starts $10^{-9}$ apart, $\gamma=5$. Dashed: tangent growth rate of 0.60 per impact, with sticking events excluded.}
+\caption{Mean log distance between 101 pairs of starts $10^{-9}$ apart, $\gamma=5$. Dashed: tangent growth rate of 0.60 per impact, with sticking events excluded. Code: notebook \S7.}
 \label{fig:div}
 \end{figure}
 
@@ -208,7 +208,7 @@ At $e=0.8$ this is 3.855, matching the first sampled split at 3.86. As $e$ falls
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.80\textwidth]{gamma_e_map.png}
-\caption{The $(\gamma,e)$ plane. Grey: a sticking event within the classification window. Red: growth rate above 0.02 per impact. Solid: $\gamma_{sn}$. Dashed: $\gamma_{pd}$.}
+\caption{The $(\gamma,e)$ plane. Grey: a sticking event within the classification window. Red: growth rate above 0.02 per impact. Solid: $\gamma_{sn}$. Dashed: $\gamma_{pd}$. Code: notebook \S7.}
 \label{fig:ge}
 \end{figure}
 
@@ -219,7 +219,7 @@ A real paddle starts with the ball resting on it. Figure~\ref{fig:hyst} raises $
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{hysteresis_ramp.png}
-\caption{Slowly raising (red) and lowering (black) $\gamma$. Dashed: $\Gamma=1$.}
+\caption{Slowly raising (red) and lowering (black) $\gamma$. Dashed: $\Gamma=1$. Code: notebook \S7.}
 \label{fig:hyst}
 \end{figure}
 
@@ -251,14 +251,14 @@ The steady bounce is stable exactly when the paddle is slowing down at impact, b
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{arm_waveform.png}
-\caption{Paddle acceleration over one cycle at commanded $\gamma=5$. Shaded: the stable band $-1<a<0$. Dots: where the period-1 bounce hits.}
+\caption{Paddle acceleration over one cycle at commanded $\gamma=5$. Shaded: the stable band $-1<a<0$. Dots: where the period-1 bounce hits. Code: notebook \S10.}
 \label{fig:armwave}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{arm_bifurcation.png}
-\caption{Launch speeds after transients against the commanded $\gamma$, for the three arms.}
+\caption{Launch speeds after transients against the commanded $\gamma$, for the three arms. Code: notebook \S10.}
 \label{fig:armbif}
 \end{figure}
 
@@ -286,7 +286,7 @@ and the loop is stable only if every root lies inside the unit circle (Figure~\r
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.65\textwidth]{delay_stability.png}
-\caption{Largest stable gain $K$ for each delay $d$. Dashed: the one-hit gain $e/(1+e)$.}
+\caption{Largest stable gain $K$ for each delay $d$. Dashed: the one-hit gain $e/(1+e)$. Code: notebook \S6.}
 \label{fig:delay}
 \end{figure}
 
@@ -303,7 +303,7 @@ The same design, recomputed for the linearised $1.2\,g$ servo arm of Section~\re
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{chaos_control_delay.png}
-\caption{Top: launch speed of a run selected to show capture within the plotted interval, with control switched on at impact 150 (dashed). Bottom: fraction of 101 starts captured, with and without the model predictor.}
+\caption{Top: launch speed of a run selected to show capture within the plotted interval, with control switched on at impact 150 (dashed). Bottom: fraction of 101 starts captured, with and without the model predictor. Code: notebook \S8.}
 \label{fig:chaos}
 \end{figure}
 
@@ -315,7 +315,7 @@ Stability says whether an error dies out, not how long the robot lasts when moto
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.65\textwidth]{markov_drop_time.png}
-\caption{Mean bounces before a drop against gain, for delays of 0, 1 and 2 bounces. Circles: Monte Carlo at the best gain.}
+\caption{Mean bounces before a drop against gain, for delays of 0, 1 and 2 bounces. Circles: Monte Carlo at the best gain. Code: notebook \S9.}
 \label{fig:markov}
 \end{figure}
 
@@ -347,7 +347,7 @@ Two predictions could be checked on a real arm. First, raising the amplitude of 
 
 \section*{Code}
 
-All results come from \texttt{model.nb} (about 15 minutes to evaluate). Notebook Sections 1 to 5 and 7 follow report Sections 1 to 7. Notebook Section 6 previews the delayed feedback, and Sections 8, 9 and 10 hold chaos control, the Markov chain and the arm. Section 11 is an interactive view. Dragging $\gamma$ and choosing the sine paddle or one of the two acceleration-limited arms updates the ball, the last six bounces and the impact map together, and \texttt{figures/juggling\_gamma5.gif} is a recording of it. \texttt{extra/report\_figs.wl} draws Figures~\ref{fig:phase} and \ref{fig:ts}. \texttt{extra/report\_checks.wl} checks the exact period-doubling boundary, the fixed points with one bounce every $n$ cycles and the drop time without feedback.
+All results come from \texttt{model.nb} (about 15 minutes to evaluate), and each figure caption names the section that produces it. \texttt{extra/report\_checks.wl} reproduces the numbers in Section~\ref{sec:sens} and Section~\ref{sec:markov} that are not in the notebook. Section 11 of the notebook is an interactive view: dragging $\gamma$ and switching between the sine paddle and the two limited arms updates the ball, the last six bounces and the impact map together (\texttt{figures/juggling\_gamma5.gif}).
 
 \begin{thebibliography}{9}
 \bibitem{benettin1980} G. Benettin, L. Galgani, A. Giorgilli and J.-M. Strelcyn, ``Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems; a method for computing all of them. Part 1: Theory,'' \emph{Meccanica}, 15, 9--20, 1980.
