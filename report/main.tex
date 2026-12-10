@@ -28,7 +28,7 @@
 
 \section{Context and scope}
 
-Juggling is a standard test of dynamic manipulation. The robot cannot grasp the ball, so it can only change the ball's motion at brief impacts, and it has to plan the next impact while the ball is in the air \cite{buhler1994,schaal1993}. A paddle bouncing a ball vertically is the smallest version of this problem. It is also a classic system in nonlinear dynamics, since a ball on a sinusoidally vibrating table shows period doubling and chaos \cite{holmes1982,tufillaro1992}.
+Juggling is a standard test of dynamic manipulation. The robot cannot grasp the ball, so it can only change the ball's motion at brief impacts, and it has to plan the next impact while the ball is in the air \cite{buhler1994,schaal1993}. A paddle bouncing a ball vertically is the smallest version of this problem. A ball on a vibrating table is also a classic nonlinear system that shows period doubling and chaos \cite{holmes1982,tufillaro1992}.
 
 This report asks two questions.
 
@@ -37,9 +37,9 @@ This report asks two questions.
 \item If the robot does see the ball, but late, how much feedback can it use, and can it bring back a steady bounce from chaos?
 \end{enumerate}
 
-The model keeps only the vertical motion of the paddle and the ball, and leaves the arm's joints and trajectory planner outside the boundary.
+The model keeps only the vertical motion of paddle and ball.
 
-The analysis uses the methods of the course \cite{page2026}. A servo arm (Section~\ref{sec:arm}), delayed feedback and chaos control (Section~\ref{sec:control}) are added in turn, and a short Markov-chain extension adds noise (Section~\ref{sec:markov}).
+The analysis uses the methods of the course \cite{page2026}. A servo arm (Section~\ref{sec:arm}) and delayed feedback (Section~\ref{sec:control}) are then added, and a short Markov-chain extension adds noise (Section~\ref{sec:markov}).
 
 \section{Variables, parameters and assumptions}
 
@@ -63,7 +63,7 @@ The analysis uses the methods of the course \cite{page2026}. A servo arm (Sectio
 \label{fig:system}
 \end{figure}
 
-Figure~\ref{fig:system} shows the system. The state is sampled once per impact. It consists of the impact time $t_k$ and the ball's upward speed $u_k$ just after it. Between impacts only gravity acts, so this pair describes the motion fully. Sampling the continuous motion at impacts in this way is a Poincar\'e section. The parameters are listed in Table~\ref{tab:params}.
+Figure~\ref{fig:system} shows the system. The state is sampled once per impact. It consists of the impact time $t_k$ and the ball's vertical velocity $u_k$ just after it, with upward taken as positive. Between impacts only gravity acts, so this pair describes the motion fully. Sampling the continuous motion at impacts in this way is a Poincar\'e section. The parameters are listed in Table~\ref{tab:params}.
 
 \begin{table}[!htbp]
 \centering\small
@@ -104,7 +104,7 @@ If the ball flies much higher than the paddle moves, every impact can be taken a
 \phi_{k+1}=\phi_k+v_k, \qquad v_{k+1}=e\,v_k+\gamma\cos\phi_{k+1}.
 \label{eq:map}
 \end{equation}
-The first line is the flight. The second says the ball keeps a fraction $e$ of its speed and gets a kick from the paddle.
+The first equation is the flight. The second says the ball keeps a fraction $e$ of its speed and gets a kick from the paddle.
 
 \subsection*{Fixed point and saddle-node bifurcation}
 
@@ -132,7 +132,7 @@ Above $\gamma_{pd}$ the steady bounce is unstable and the ball settles into a hi
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{phase_portraits.png}
-\caption{Phase portraits at each impact. Grey: the first 40 impacts from a kicked start. Red: where the orbit settles. Open circle: the unstable period-1 point.}
+\caption{Phase portraits at each impact. Left and centre, minimal map. Grey: 40 impacts from a start 0.4 off the fixed point. Red: a separate start 0.01 off, after 3000 impacts. Open circle: the unstable period-1 point. Right: one long orbit of the exact model.}
 \label{fig:phase}
 \end{figure}
 
@@ -146,7 +146,7 @@ The next step drops the high-bounce assumption. Lengths are scaled by $g/\omega^
 \begin{equation}
 y(\phi)=\Gamma\sin\phi_k+U_k(\phi-\phi_k)-\tfrac12(\phi-\phi_k)^2,\qquad s(\phi)=\Gamma\sin\phi .
 \end{equation}
-The next impact is the first root of $y-s$ after $\phi_k$. With $\Delta\phi=\phi_{k+1}-\phi_k$, the ball arrives with signed vertical speed $U_k-\Delta\phi$ (upward positive) and leaves with $U_{k+1}=(1+e)\,\Gamma\cos\phi_{k+1}-e\,(U_k-\Delta\phi)$. Newton's method (\texttt{FindRoot}) can jump to a later root and skip the real impact, the same problem as the Newton basins seen in the course. So the code brackets the first contact by stepping forward with a step size tied to the relative speed until the gap changes sign, then refines it with 60 bisections. The flight itself is solved exactly. Per impact, the map costs $O(1)$ and the exact step $O(N_b+60)$ evaluations of the gap, where $N_b$, the number of bracketing steps, is about 300 for a period-1 flight. The step is compiled, so sweeps of tens of thousands of impacts take seconds. Unlike the Runge--Kutta pendulum and Lorenz notebooks of the course, the numerical risk is not a slowly growing error but a missed impact, which sends the ball through the paddle.
+The next impact is the first root of $y-s$ after $\phi_k$. With $\Delta\phi=\phi_{k+1}-\phi_k$, the ball arrives with signed vertical speed $U_k-\Delta\phi$ (upward positive) and leaves with $U_{k+1}=(1+e)\,\Gamma\cos\phi_{k+1}-e\,(U_k-\Delta\phi)$. Newton's method (\texttt{FindRoot}) can jump to a later root and skip the real impact, the same problem as the Newton basins seen in the course. So the code brackets the first contact by stepping forward with a step size tied to the relative speed until the gap changes sign, then refines it with 60 bisections. The flight itself is solved exactly. Per impact, the map costs $O(1)$ and the exact step $O(N_b+60)$ evaluations of the gap, where $N_b$, the number of bracketing steps, is about 300 for a period-1 flight. Unlike the Runge--Kutta pendulum and Lorenz notebooks of the course, the numerical risk is not a slowly growing error but a missed impact, which sends the ball through the paddle.
 
 One new behaviour appears. After a run of ever smaller bounces (\emph{chattering}), a ball can land with almost no relative speed while the paddle acceleration is above $-g$. It then rides on the paddle (\emph{sticking} \cite{luck1993}) until the paddle acceleration falls to $-g$, at $\Gamma\sin\phi=1$, and leaves with the paddle. If $\Gamma\le 1$ it never leaves and the ball is dropped.
 
@@ -166,45 +166,45 @@ Figure~\ref{fig:bif} sweeps $\gamma$ from 1.3 to 8, carrying the state over betw
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{bifurcation_lyapunov.png}
-\caption{Top: launch speeds after transients. Grey: minimal map, only where it stays physical. Black: exact model. Bottom: tangent growth rate $\lambda_1$ of the exact model. Red: orbits that end in sticking, where no finite value exists.}
+\caption{Top: launch speeds after transients. Grey: minimal map, only where it stays physical. Black: exact model. Bottom: tangent growth rate $\lambda_1$ of the exact model. Red: no finite estimate.}
 \label{fig:bif}
 \end{figure}
 
-On the scan grid the exact model is first seen to split at $\gamma=3.86$, close to the map's 3.81. Further doublings follow quickly and the diagram fills in. To tell chaos from long periodic orbits, the largest Lyapunov exponent $\lambda_1$ is computed by following a small deviation with a central-difference Jacobian and averaging its log growth per step \cite{benettin1980}. Checked against the analytic period-1 Jacobian of Section~\ref{sec:arm} at $\gamma=3.5$, sweeping the finite-difference step $h$ from $10^{-11}$ to $10^{-3}$ gives the textbook V-curve, with $O(h^2)$ truncation above $h\approx10^{-5}$ (minimum error $1.1\times10^{-10}$, matching $\varepsilon_{\text{mach}}^{1/3}$) and $O(\varepsilon_{\text{mach}}/h)$ floating-point cancellation below it. The step $h=10^{-7}$ used here is accurate to $2.1\times10^{-9}$. The exponent first becomes positive at $\gamma=4.52$. Over most of the period-1 range the two multipliers are a complex pair, and Section~\ref{sec:arm} shows that their product is $e^2$, so both have modulus $e$ and $\lambda_1=\ln e\approx-0.22$. Near a doubling one real multiplier approaches $-1$ and $\lambda_1$ approaches zero. A narrow periodic window appears near $\gamma=5.6$. From 4.59 some orbits end in a sticking event, which maps a region of phase space to one point, so no finite exponent exists there. The right panel of Figure~\ref{fig:phase} shows the folded chaotic attractor at $\gamma=5$. A flow needs three dimensions for chaos, as in Lorenz. This two-variable map can still be chaotic because it samples a three-dimensional flow (height, speed, paddle phase).
+On the scan grid the exact model is first seen to split at $\gamma=3.86$, close to the map's 3.81. Further doublings follow quickly and the diagram fills in. To tell chaos from long periodic orbits, the largest Lyapunov exponent $\lambda_1$ is computed by following a small deviation with a central-difference Jacobian and averaging its log growth per step \cite{benettin1980}. Against the analytic period-1 Jacobian of Section~\ref{sec:arm} at $\gamma=3.5$, the error over steps $h=10^{-11}$ to $10^{-3}$ forms the V-curve of the course's numerical-error notebook, with truncation at large $h$ and round-off at small $h$. It is smallest, $1.1\times10^{-10}$, near $h=10^{-5}$, as $\varepsilon_{\text{mach}}^{1/3}$ scaling predicts, and $2.1\times10^{-9}$ at the $h=10^{-7}$ used here. The first sampled growth rate above 0.02 per impact occurs at $\gamma=4.52$. Over most of the period-1 range the two multipliers are a complex pair, and Section~\ref{sec:arm} shows that their product is $e^2$, so both have modulus $e$ and $\lambda_1=\ln e\approx-0.22$. Near a doubling one real multiplier approaches $-1$ and $\lambda_1$ approaches zero. A narrow periodic window appears near $\gamma=5.6$. Sticking first appears at 4.59. It maps a region of phase space to one point, which is the likely reason some samples give no finite estimate (red), although this was not checked point by point. The right panel of Figure~\ref{fig:phase} shows the folded chaotic attractor at $\gamma=5$. A flow needs three dimensions for chaos, as in Lorenz. This two-variable map can still be chaotic because it samples a three-dimensional flow (height, speed, paddle phase).
 
 \section{Sensitivity to initial conditions and parameters}
 \label{sec:sens}
 
 \subsection*{Basins of attraction}
 
-At $\gamma=4.2$ the period-1 bounce is unstable and several attractors coexist. Figure~\ref{fig:basins} classifies 8000 launches on a grid of $(\phi_0,v_0)$ after 400 impacts. Of these, 27\% settle into period 2, 5\% into one bounce every two or more cycles, 32\% end on the paddle and 37\% are irregular or of higher period. The basins are interleaved, so a tiny change in the launch can change the outcome.
+At $\gamma=4.2$ the period-1 bounce is unstable and several attractors coexist. Figure~\ref{fig:basins} classifies 8000 grid points $(\phi_0,v_0)$ by the 60 impacts that follow 400 transient ones. Of these, 26.6\% settle into period 2, 5.1\% into one bounce every two or more cycles and 36.9\% are irregular or of higher period. The other 31.5\% either stick or hop with a mean flight shorter than half a cycle. In 372 grid points (4.7\%) the ball starts slower than the paddle, so these are not real launches. The basins are interleaved, so a tiny change in the launch can change the outcome.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.80\textwidth]{basins.png}
-\caption{Fate of 8000 launches at $\gamma=4.2$.}
+\caption{Fate of 8000 starting states at $\gamma=4.2$. ``Ends on the paddle'': sticking, or a mean flight below half a cycle.}
 \label{fig:basins}
 \end{figure}
 
 \subsection*{Ensembles of nearby starts}
 
-At $\gamma=5$, 101 points are taken along the attractor and each gets a partner $10^{-9}$ away in phase. Figure~\ref{fig:div} plots the mean log distance between partners in $(\phi,v)$. On the first bounce the pure phase offset excites a velocity offset as the perturbation aligns with the unstable eigenvector. After that the distance grows on a straight line of slope 0.64, against a tangent growth rate of 0.60 measured over the impacts that do not stick (3.7 sticking events per 1000 impacts), then saturates at the size of the attractor. A $10^{-9}$ phase error grows to a separation of 0.3 in about 33 impacts. A bounce here lasts 0.78 paddle cycles on average, so this is 0.85 s at 30 Hz.
+At $\gamma=5$, 101 points are taken along the attractor and each gets a partner $10^{-9}$ away in phase. Figure~\ref{fig:div} plots the mean log distance between partners in $(\phi,v)$. On the first bounce the pure phase offset excites a velocity offset as the perturbation aligns with the unstable eigenvector. After that the distance grows on a straight line of slope 0.64, against a tangent growth rate of 0.60 measured over the impacts that do not stick (3.7 sticking events per 1000 impacts), then saturates at the size of the attractor. Extrapolating at this rate, a $10^{-9}$ phase error grows to a separation of 0.3 in about 33 impacts. A bounce here lasts 0.78 paddle cycles on average, so this is 0.85 s at 30 Hz.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.68\textwidth]{ensemble_divergence.png}
-\caption{Mean log distance between 101 pairs of starts $10^{-9}$ apart, $\gamma=5$. Dashed: reference slope $\lambda_1=0.60$.}
+\caption{Mean log distance between 101 pairs of starts $10^{-9}$ apart, $\gamma=5$. Dashed: tangent growth rate of 0.60 per impact, with sticking events excluded.}
 \label{fig:div}
 \end{figure}
 
 \subsection*{Sensitivity to restitution}
 
-Figure~\ref{fig:ge} sweeps $\gamma$ and $e$ together with the exact model and classifies each cell as regular, chaotic, or ending on the paddle. On this grid the edge where the ball dies follows the analytic $\gamma_{sn}=2\pi(1-e)$, since a bouncier ball needs less shaking. The period-doubling curve marks where the steady period-1 bounce gives way to higher periods, before chaos sets in further to the right. Between the two curves the period-1 bounce exists and is locally stable, although not every start reaches it. This band narrows as $e$ falls.
+Figure~\ref{fig:ge} sweeps $\gamma$ and $e$ together with the exact model. Each cell runs 200 transient and 300 measured impacts. A cell is grey if a sticking event occurs anywhere in that window, which does not mean the ball stays on the paddle. Otherwise it is red if the tangent growth rate exceeds 0.02 per impact. On this grid the left grey edge follows the analytic $\gamma_{sn}=2\pi(1-e)$, since a bouncier ball needs less shaking. The period-doubling curve marks where the steady period-1 bounce gives way to higher periods, before chaos sets in further to the right. Between the two curves the period-1 bounce exists and is locally stable, although not every start reaches it. This band narrows as $e$ falls.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.80\textwidth]{gamma_e_map.png}
-\caption{Regular, chaotic and sticking regions on the $(\gamma,e)$ plane. Solid: $\gamma_{sn}$. Dashed: $\gamma_{pd}$.}
+\caption{The $(\gamma,e)$ plane. Grey: a sticking event within the classification window. Red: growth rate above 0.02 per impact. Solid: $\gamma_{sn}$. Dashed: $\gamma_{pd}$.}
 \label{fig:ge}
 \end{figure}
 
@@ -226,9 +226,9 @@ So far the paddle followed a perfect sine. A real arm is a position servo that t
 \begin{equation}
 s''=\operatorname{clip}\!\big(\Omega^2(\Gamma\sin\phi-s)-2\zeta\Omega\,s',\;\pm\alpha\big),\qquad \Omega=\frac{\omega_n}{\omega},\quad \alpha=\frac{a_{max}}{g}.
 \end{equation}
-The paddle is still much heavier than the ball, so its motion does not depend on the impacts. For each commanded $\gamma$ the steady motion is found once with a hand-written fourth-order Runge--Kutta scheme, $O(N_{step})$ with $N_{step}=30\times2000$ steps, and one cycle is stored and reused for every impact. On the smooth linear servo, the amplitude matches the analytic gain to $1.5\times10^{-7}$, and halving the step from 250 to 500 and 1000 cuts the position error by $16.2$, confirming $O(h^4)$ convergence down to a $2.6\times10^{-10}$ floating-point floor at 2000 steps per cycle. When the acceleration clip is active ($\gamma=5$, $0.9\,g$), the piecewise-smooth kink at the switching phases lowers the step-halving accuracy at 2000 steps to $1.6\times10^{-5}$. That matches the subsequent impact solver, which interpolates stored position and velocity by cubic Hermite splines and acceleration linearly, with a maximum one-step error of $8.8\times10^{-6}$ against the analytic sine across 3000 impacts on a chaotic orbit.
+The paddle is still much heavier than the ball, so its motion does not depend on the impacts. For each commanded $\gamma$ the steady motion is found once with a hand-written fourth-order Runge--Kutta scheme, $O(N_{step})$ with $N_{step}=30\times2000$ steps, and one cycle is stored and reused for every impact. On the smooth linear servo, the amplitude matches the analytic gain to $1.5\times10^{-7}$, and halving the step from 250 to 500 and 1000 cuts the position error by a factor of 16.2, consistent with fourth-order convergence. The solutions at 2000 and 4000 steps per cycle differ by $2.6\times10^{-10}$. With the $0.9\,g$ clip active at $\gamma=5$, the kinks where the clip switches on and off raise the step-halving difference to $1.6\times10^{-5}$. This is the same size as the error of the impact solver, which interpolates the stored cycle with cubic Hermite splines and differs from the analytic sine by at most $8.8\times10^{-6}$ per impact over 3000 chaotic impacts.
 
-The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. I take $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of 1.2 g and 0.9 g.
+The scaled model fits a real arm too. At 2 Hz, $\gamma=3.9$ means a paddle amplitude of 6.7 cm and a bounce of 31 cm. I take $\Omega=3$ (a 6 Hz servo) and $\zeta=0.7$, and compare no limit with limits of $1.2\,g$ and $0.9\,g$.
 
 \subsection*{A stability rule for any paddle motion}
 
@@ -258,11 +258,11 @@ The steady bounce is stable exactly when the paddle is slowing down at impact, b
 \label{fig:armbif}
 \end{figure}
 
-Figure~\ref{fig:armwave} shows the arm at a commanded $\gamma=5$. Without a limit, the servo delays the sine and changes its amplitude slightly, and the bounce hits where the paddle slows at $1.34\,g$, which is unstable. With a limit the acceleration becomes almost a square wave and the period-1 impact lands on the flat part, outside the stable band at 1.2 g and inside it at 0.9 g.
+Figure~\ref{fig:armwave} shows the arm at a commanded $\gamma=5$. Without a limit, the servo delays the sine and changes its amplitude slightly, and the bounce hits where the paddle slows at $1.34\,g$, which is unstable. With a limit the acceleration becomes almost a square wave and the period-1 impact lands on the flat part, outside the stable band at $1.2\,g$ and inside it at $0.9\,g$.
 
-Over the whole range (Figure~\ref{fig:armbif}), the unlimited servo behaves like the sine. It splits at $\gamma=3.875$ and is chaotic from 4.525. A 1.2 g limit only delays chaos to 4.60. With a 0.9 g limit the scan shows no period doubling or chaos. Up to $\gamma=8$ the established bounce stays at $v=2\pi$, because a paddle that never slows faster than gravity cannot put the impact outside the stable band.
+Over the whole range (Figure~\ref{fig:armbif}), the unlimited servo behaves like the sine. It splits at $\gamma=3.875$ and is chaotic from 4.525. A $1.2\,g$ limit only delays chaos to 4.60. With a $0.9\,g$ limit the scan shows no period doubling or chaos. Up to $\gamma=8$ the established bounce stays at $v=2\pi$. Along this branch the impacts fall while the paddle is decelerating and stay inside the stable band.
 
-The price is that the ball can only leave the paddle when the paddle slows faster than $g$. With a 0.9 g arm at commanded $\gamma=5$, 68\% of 8000 launches settle into the steady bounce and 32\% end stuck on the paddle, and the arm cannot start from rest. With the hysteresis of Section~\ref{sec:sens}, this suggests a two-mode arm that uses full acceleration to throw the ball up and then a limit just below $g$ to hold the bounce. Tested directly on the servo model from rest at commanded $\gamma=5$, switching from the unlimited servo to the $0.9\,g$ limit after a fixed impact count captures 75\% of starts and loses 25\% to the sticking basin, whereas waiting until the first bounce with $v>5$ (a median of 6 impacts from rest) captures 96\% across 100 starting phases into steady period-1 motion.
+The price is that a ball resting on the paddle cannot lift off under the $0.9\,g$ limit. With a $0.9\,g$ arm at commanded $\gamma=5$, 68\% of 8000 launches settle into the steady bounce and 32\% end stuck on the paddle. This suggests a two-mode arm that throws the ball up with full acceleration and then holds the bounce with a limit just below $g$. From rest at commanded $\gamma=5$, switching from the unlimited servo to the $0.9\,g$ limit after a fixed number of impacts, tried for every count from 5 to 104, reaches the steady bounce in 75 of 100 runs and loses the rest to the sticking basin, whereas waiting until the first bounce with $v>5$ (a median of 6 impacts from rest) reaches steady period-1 motion in 96 of 100 runs from different resting phases.
 
 \section{Interventions}
 \label{sec:control}
@@ -273,11 +273,11 @@ Taking impacts at a fixed reference height (the high-bounce limit, where a ball 
 \begin{equation}
 \delta_{k+1}=\big(e-(1+e)K\big)\,\delta_k ,
 \end{equation}
-so $K=e/(1+e)=0.44$ removes any error in one hit. A real robot sees the ball late (camera exposure, inference, communication). With a delay of $d$ bounces,
+so $K=e/(1+e)=0.44$ removes any error in one hit. A camera-based controller receives each measurement late. With a delay of $d$ bounces,
 \begin{equation}
 \delta_{k+1}=e\,\delta_k-(1+e)K\,\delta_{k-d}, \qquad z^{d+1}-e\,z^d+(1+e)K=0,
 \end{equation}
-and the loop is stable only if every root lies inside the unit circle (Figure~\ref{fig:delay}). The largest stable gain falls from 1.00 at $d=0$ to $1/(1+e)=0.56$ at $d=1$ and 0.38 at $d=2$. On $|z|=1$, $|z^{d+1}-ez^d|=|z-e|\ge 1-e$, so by Rouch\'e's theorem gains $0<K<(1-e)/(1+e)=0.11$ stay stable for any delay $d$, setting the floor of Figure~\ref{fig:delay}. At 30 Hz one period-1 bounce lasts 33 ms, so about 67 ms of latency is $d=2$, and the gain that is best without delay is already unstable.
+and the loop is stable only if every root lies inside the unit circle (Figure~\ref{fig:delay}). The upper stability boundary is 1 for zero delay, $1/(1+e)=0.556$ for one bounce of delay and approximately 0.38 for two, and stability requires a gain strictly below it. On $|z|=1$, $|z^{d+1}-ez^d|=|z-e|\ge 1-e$, so by Rouch\'e's theorem any gain $0<K<(1-e)/(1+e)=0.111$ is stable for every delay $d$, a sufficient condition and a lower bound for the bars of Figure~\ref{fig:delay}. At 30 Hz one period-1 bounce lasts 33 ms, so about 67 ms of latency is $d=2$, and the gain that is best without delay is already unstable.
 
 \begin{figure}[!htbp]
 \centering
@@ -288,18 +288,18 @@ and the loop is stable only if every root lies inside the unit circle (Figure~\r
 
 \subsection*{Taming chaos with small kicks}
 
-Inside the chaotic range, at $\gamma=5$, the period-1 bounce still exists. It is only unstable, with an eigenvalue of $-2.45$. Following the idea of Ott, Grebogi and Yorke \cite{ott1990}, the paddle keeps its sine motion and the robot adds only a small kick $c$ to the paddle speed at impact, capped at 0.1 in scaled units. At 30 Hz that is 5.2 mm/s, against a peak paddle speed of 72 mm/s.
+At $\gamma=5$ the period-1 bounce still exists but is unstable, with an eigenvalue of $-2.45$. Following the idea of Ott, Grebogi and Yorke \cite{ott1990}, the paddle keeps its sine motion and the robot adds only a small kick $c$ to the paddle speed at impact, capped at 0.1 in scaled units. At 30 Hz that is 5.2 mm/s, against a peak paddle speed of 72 mm/s.
 
-Linearising the exact model around the fixed point gives $\delta_{k+1}=A\,\delta_k+B\,c_k$ with $\delta=(\phi-\phi^*,U-U^*)$. Feeding back the speed error alone makes things worse, because the phase error is what grows, so the kick is $c_k=-\mathbf{K}\,\delta_k$, with $\mathbf{K}$ placing both closed-loop eigenvalues at zero. The robot only acts when the needed kick is below the cap. Otherwise it waits for the chaotic orbit to pass close by.
+Linearising the exact model around the fixed point gives $\delta_{k+1}=A\,\delta_k+B\,c_k$ with $\delta=(\phi-\phi^*,U-U^*)$. Because the phase error is what grows, the kick uses both errors, $c_k=-\mathbf{K}\,\delta_k$, with $\mathbf{K}$ placing both closed-loop eigenvalues at zero. The robot acts only when the needed kick is below the cap and otherwise waits for the orbit to pass close by.
 
-On the exact model, 101 chaotic starts were run for 1500 impacts. A start counts as captured when phase and speed stay within $10^{-4}$ of the target for 20 impacts in a row (Figure~\ref{fig:chaos}). With no delay 83 of 101 starts (82\%) are captured, with a median of 607 impacts among those captured. With one bounce of delay none are, because the delayed loop has spectral radius 3.29. The robot knows the kicks it has already sent, so it can push the old measurement forward with the linear model, $\hat\delta_k=A^d\delta_{k-d}+\sum_{j=0}^{d-1} A^{j}B\,c_{k-1-j}$. With this predictor, 64\% are captured at $d=1$, 41\% at $d=2$ and none within 1500 impacts at $d=3$. Each extra bounce of delay multiplies model error by roughly the unstable eigenvalue, 2.45, so prediction buys back one or two bounces but not more.
+On the exact model, 101 chaotic starts were run for 1500 impacts. A start counts as captured when phase and speed stay within $10^{-4}$ of the target for 20 impacts in a row (Figure~\ref{fig:chaos}). With no delay 81 of 101 starts (80\%) are captured, with a median of 628 impacts among those captured. Without prediction, one bounce of delay gives no captures, because the delayed loop has spectral radius 3.29. The robot knows the kicks it has already sent, so it can push the old measurement forward with the linear model, $\hat\delta_k=A^d\delta_{k-d}+\sum_{j=0}^{d-1} A^{j}B\,c_{k-1-j}$. With this predictor, 63\% are captured at $d=1$, 41\% at $d=2$ and none within 1500 impacts at $d=3$. Each extra bounce of delay multiplies model error by roughly the unstable eigenvalue, 2.45, so prediction buys back one or two bounces but not more.
 
-Applying the same controller and predictor ($\text{cap }0.1$) to the $1.2\,g$ servo arm of Section~\ref{sec:arm} at commanded $\gamma=5$ combines the mechanical and feedback layers. Because the acceleration limit clips the paddle deceleration at impact from $1.34\,g$ to $1.20\,g$, the unstable eigenvalue softens from $-2.45$ to $-1.91$. Capture rises to 100\% at $d=0$, 96\% at $d=1$, 78\% at $d=2$, and 40\% at $d=3$, where the sine paddle captured none. Even an acceleration limit above $g$ buys an extra bounce of latency tolerance.
+The same design, recomputed for the linearised $1.2\,g$ servo arm of Section~\ref{sec:arm} at commanded $\gamma=5$, with the same predictor and cap, combines the two layers. Because the limit clips the paddle deceleration at impact from $1.34\,g$ to $1.20\,g$, the unstable eigenvalue softens from $-2.45$ to $-1.91$. Capture rises to 100\%, 96\%, 78\% and 40\% for $d=0$ to 3, where the sine paddle captured none at $d=3$.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{chaos_control_delay.png}
-\caption{Top: launch speed of one run, with control switched on at impact 150 (dashed). Bottom: fraction of 101 starts captured, with and without the model predictor.}
+\caption{Top: launch speed of a run selected to show capture within the plotted interval, with control switched on at impact 150 (dashed). Bottom: fraction of 101 starts captured, with and without the model predictor.}
 \label{fig:chaos}
 \end{figure}
 
@@ -326,20 +326,20 @@ In Figure~\ref{fig:markov} the best gain falls from 0.44 to 0.18 to 0.10 for $d=
 $\gamma$ ($e=0.8$) & Blind paddle & With arm limit or feedback \\
 \midrule
 below 1.26 & ball dies on the paddle & \\
-1.26 to 3.86 & steady bounce, from rest only after overshoot & speed feedback stable for $K<0.56$ ($d=1$), $K<0.38$ ($d=2$), $K<0.11$ (any $d$) \\
-3.86 to 4.52 & period 2, 4, \dots, interleaved basins & $0.9\,g$ arm holds period 1 throughout \\
-above 4.52 & mostly chaos with periodic windows, sticking ($0.85$ s horizon at $\gamma=5$) & at $\gamma=5$, two-mode $0.9\,g$ arm captures 96\% from rest. Small kicks capture 82\% (41\% at $d=2$) on sine, 100\% (40\% at $d=3$) on $1.2\,g$ arm \\
+1.26 to 3.86 & steady bounce, from rest only after overshoot & Upper gain boundary 0.556 at $d=1$ and about 0.38 at $d=2$. Any $d$ is stable below 0.111 \\
+3.86 to 4.52 & period 2, 4, \dots, interleaved basins & $0.9\,g$ arm holds an established period 1 (scan to $\gamma=8$) \\
+above 4.52 & mostly chaos with periodic windows, sticking ($0.85$ s horizon at $\gamma=5$) & At $\gamma=5$, startup from rest with the speed-triggered $0.9\,g$ switch succeeds in 96 of 100 runs. Recovery with small kicks captures 80\% (41\% at $d=2$) on the sine and 100\% (40\% at $d=3$) on the $1.2\,g$ arm \\
 \bottomrule
 \end{tabular}
-\caption{Regimes of the sinusoidal paddle and what feedback adds.}
+\caption{Regimes of the sinusoidal paddle and what an acceleration limit or feedback adds.}
 \label{tab:summary}
 \end{table}
 
-Table~\ref{tab:summary} is a design map for a juggling paddle. At 30 Hz the steady range $1.26<\gamma<3.86$ means amplitudes of only 0.1 to 0.3 mm, and because of hysteresis it must be approached from above. What decides stability is the paddle acceleration at impact, which an acceleration limit can keep inside the stable band once the bounce is established. Feedback widens the usable range, even into chaos, but delay is the binding constraint.
+Table~\ref{tab:summary} is a design map for a juggling paddle. At 30 Hz the steady range $1.26<\gamma<3.86$ means amplitudes of only 0.1 to 0.3 mm, and in the ramp test from rest the high bounce was reached only by overshooting and then reducing the drive. What decides stability is the paddle acceleration at impact. A limit just below $g$ keeps it above $-g$, and in the scan this held an established bounce up to $\gamma=8$.
 
-The main limitations are the assumptions. Real impacts are not instantaneous, $e$ depends on impact speed, and the paddle tilt and horizontal drift are ignored, although they are what makes real juggling hard \cite{schaal1993}. Feedback acts on a linearised model, the arm is reduced to one vertical servo, and between impacts the servo tracks a fixed periodic waveform rather than replanning a continuous joint trajectory after a kick. The noise level in Section~\ref{sec:markov} is chosen, not measured.
+Real impacts are not instantaneous, $e$ depends on impact speed, and the paddle tilt and horizontal drift are ignored, although they are what makes real juggling hard \cite{schaal1993}. Feedback acts on a linearised model, the arm is reduced to one vertical servo, and the servo follows a fixed periodic waveform instead of replanning its trajectory after a kick. The model applies the speed correction at impact and does not simulate the actuator transient needed to produce it. The noise level in the Markov chain is chosen, not measured.
 
-Two predictions could be checked on a real arm with a camera and a known paddle motion. First, raising the amplitude of a blind paddle should split the bounce close to $\gamma=3.86$, and from rest the high bounce should only appear after overshooting (Figure~\ref{fig:hyst}). Second, an artificial delay added to a working loop should make a gain of 0.44 fail at two bounces of delay but not at one.
+Two predictions could be checked on a real arm. First, raising the amplitude of a blind paddle should split the bounce close to $\gamma=3.86$, and from rest the high bounce should only appear after overshooting (Figure~\ref{fig:hyst}). Second, an artificial delay added to a working loop should make a gain of 0.44 fail at two bounces of delay but not at one. I plan to test both, with the two-mode start, in an ICRA workshop paper, using a one-degree-of-freedom direct-drive paddle and a 120 fps camera adding 0 to 2 bounces of delay (0 to 8 frames at 30 Hz).
 
 \section*{Code}
 
@@ -359,6 +359,6 @@ All results come from \texttt{model.nb} (about 15 minutes to evaluate). Notebook
 
 \section*{Generative AI statement}
 
-I used Claude (Anthropic) to help write and debug the Wolfram Language code, to check derivations, and to help draft and edit the text of this report. The model choices, the questions and the interpretation are my own, and I ran the notebook to produce every number and figure reported here.
+I wrote the Wolfram Language notebook myself. I used Claude (Anthropic) to revise parts of it and to help write the code for methods that go beyond the course. Claude also made major suggestions on how to develop the model. I also used it to check derivations and to help edit the text of this report. The questions, the final choice of what to model and the interpretation are my own, and I ran the notebook to produce every number and figure reported here.
 
 \end{document}
