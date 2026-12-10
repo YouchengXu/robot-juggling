@@ -7,6 +7,7 @@ A ball bouncing on a paddle that a robot arm moves up and down. As the paddle sh
 - `model.nb`: Wolfram notebook (Mathematica 15), about 15 minutes to evaluate. Sections 1 to 5 and 7 follow the report; Section 6 previews delayed feedback, and Sections 8 to 10 cover chaos control, the Markov chain and the servo arm.
 - `figures/`: figures exported by the notebook.
 - `extra/report_figs.wl`: phase portraits and time series. `wolframscript -file extra/report_figs.wl figures`
+- `extra/report_checks.wl`: exact period-doubling boundary, fixed points with one bounce every n cycles, drop time without feedback. `wolframscript -file extra/report_checks.wl`
 - `report/`: LaTeX source of the report.
 
 Open `model.nb` and go to Section 11 to drag γ and switch between the sine paddle and the two acceleration-limited arms.
